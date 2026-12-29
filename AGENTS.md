@@ -21,8 +21,9 @@ never modify or delete original photos.
 - `config.yml` — the user's library configuration: volumes, extensions,
   ignore rules and cleanup camera rules. Personal configuration, not sample
   data.
-- `run.sh` — task runner: `collect`, `process`, `cleanup`, `summary`,
-  `clearlogs`, `lint`, `test`, `profile`.
+- `run.sh` — task runner: `collect`, `process`, `cleanup` (dispatch
+  commented out in `run.sh`, falls through to help), `summary`,
+  `clearlogs`, `lint`, `test`, `profile` (unsafe: hardcodes a real volume).
 - `tests/` — pytest suite; volume paths appear only as string fixtures.
 - `catalogue/`, `logs/`, `reports/` — generated output; gitignored, never
   commit it.
@@ -95,10 +96,11 @@ No cowboy work. Quality over speed.
 
 ## Data & safety contract
 
-1. **Never run `collect`, `process`, `cleanup` or `summary` against real
-   libraries.** They scan the personal volumes configured in `config.yml`.
-   Only the user runs real imports; agents work through tests and synthetic
-   fixtures.
+1. **Never run `collect`, `process`, `cleanup`, `summary` or `profile`
+   against real libraries.** `collect`/`process`/`cleanup`/`summary` scan the
+   personal volumes configured in `config.yml`; `profile` hardcodes a real
+   personal volume in `run.sh` and feeds `collect files`. Only the user runs
+   real imports; agents work through tests and synthetic fixtures.
 2. **Tests stay offline and hermetic.** No exiftool or stat against real
    photos, no external volumes, no network, no dependence on the user's
    catalogue. Real volume paths may appear as string fixture data, never as
